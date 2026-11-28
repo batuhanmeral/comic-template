@@ -1,0 +1,68 @@
+---
+title: "Bu şablon nasıl çalışır?"
+issue: 2
+date: 2026-11-26
+category: rehber
+level: orta
+prerequisites: ["Temel Markdown bilgisi"]
+summary: "Bir MDX dosyasının derlemeden sonra nasıl yayımlanan bir yazıya dönüştüğünü izle."
+tags: [astro, derleme]
+series: { name: "İlk sayılar", order: 2 }
+strip:
+  - caption: "1. Yazının başlığını ve sayı numarasını tanımla."
+    code: |-
+      title: "İlk yazım"
+      issue: 3
+    effect: "BAŞLA!"
+  - caption: "2. İçeriği MDX dosyasına yaz."
+    dialogue: "Başlıklar ve örnekler hazır!"
+  - caption: "3. Derleme, tarayıcının açacağı dosyaları üretir."
+    code: "npm run build"
+    effect: "HAZIR!"
+draft: false
+---
+
+<Kisacasi>Astro, MDX yazılarını derleme sırasında HTML sayfalarına dönüştürür. Yayımlamak için derleme çıktısını barındırman yeterli.</Kisacasi>
+
+## Dosyadan sayfaya
+
+Dosyanın başındaki bilgiler sayı numarasını, kategoriyi ve tarihi belirler. Altındaki Markdown metni başlıkları ve paragrafları oluşturur. MDX, bu metinle birlikte aşağıdaki gibi bileşenler kullanmana da izin verir.
+
+<MaskotTepki tur="dusunceli" yazi="Dosyayı kaydettim. Şimdi derleme çıktısını kontrol edebilirim." />
+
+```mermaid
+flowchart TD
+  accTitle: MDX dosyasından siteye
+  accDescr: Astro, MDX içeriğini statik sayfalara dönüştürür. Pagefind bu sayfalardan bir arama dizini oluşturur.
+  A[MDX içeriği] --> B[Astro derlemesi]
+  B --> C[Statik sayfalar]
+  C --> D[Pagefind dizini]
+```
+
+## Derlemeyi çalıştır
+
+<KodPaneli baslik="terminal" renk="nane">
+
+```bash title="terminal"
+npm run build
+```
+
+</KodPaneli>
+
+Çıktıyı yerelde incelemek için önizlemeyi başlat:
+
+```bash title="preview.sh"
+npm run preview
+```
+
+Arşiv bağlantısını açıp yeni yazının başlığını ara.
+
+<KontrolListesi>
+
+- Başlık ve sayı numarası doğru mu?
+- Yazı beklenen kategoride görünüyor mu?
+- Arama yeni sayfayı buluyor mu?
+
+</KontrolListesi>
+
+<Patlama metin="HAZIR!" renk="sarı" />

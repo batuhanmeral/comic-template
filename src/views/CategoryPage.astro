@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Archive from '../components/Archive.astro';
+import type { categories } from '../lib/categories';
+import { pageLocale } from '../i18n/locales';
+import { localeAlternates } from '../i18n/links';
+import { fill, t } from '../i18n/ui';
+interface Props { category: typeof categories[number] }
+const {category}=Astro.props;
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale).category;
+const name=category.name[locale];
+---
+<Base title={name} description={fill(copy.description,{name})} alternates={localeAlternates(`/category/${category.urlSlug}/`)}><div class="wrap"><header class="page-heading"><p class="eyebrow">{copy.eyebrow}</p><h1>{name}</h1><p>{copy.intro}</p></header><Archive category={category.key}/></div></Base>

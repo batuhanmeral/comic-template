@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import { CONTACT, COPY } from '../config/site';
+import { categories } from '../lib/categories';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { localeAlternates } from '../i18n/links';
+import { t } from '../i18n/ui';
+const locale = pageLocale(Astro.currentLocale);
+const copy = t(locale).about;
+const persona = COPY[locale];
+---
+<Base title={persona.aboutLabel} description={persona.about.intro} alternates={localeAlternates('/about/')}>
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">{persona.about.eyebrow}</p>
+      <h1>{persona.about.title}</h1>
+      <p>{persona.about.intro}</p>
+      <h2>{copy.topics}</h2>
+      <div class="filters">
+        {categories.map(category => (
+          <a class="button" href={localizePath(locale, `/category/${category.urlSlug}/`)}>
+            <span class={`dot category-${category.urlSlug}`} aria-hidden="true"></span>
+            {category.name[locale]}
+          </a>
+        ))}
+      </div>
+      <div class="actions">
+        <a class="button primary" href={`mailto:${CONTACT.email}`}>{copy.contact}</a>
+        <a class="button" href={CONTACT.github} rel="noopener noreferrer">GitHub</a>
+        <a class="button" href={CONTACT.linkedin} rel="noopener noreferrer">LinkedIn</a>
+        <a class="button" href={localizePath(locale, '/rss.xml')}>RSS</a>
+      </div>
+    </div>
+    <figure class="mascot-figure">
+      <div class="mascot-frame"><Mascot eager width={600}/></div>
+    </figure>
+  </section>
+  <section class="principles">
+    <div class="wrap section">
+      <h2>{copy.principles}</h2>
+      <div class="principle-grid">
+        {persona.about.principles.map(({title, text}, index) => (
+          <div><strong>{String(index + 1).padStart(2, '0')}. {title}</strong><p>{text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="bildirim">
+    <div class="paper">
+      <h2>{copy.disclosureTitle}</h2>
+      <p>{copy.disclosureText}</p>
+      <p>{copy.email} <a href={`mailto:${CONTACT.securityEmail}`}>{CONTACT.securityEmail}</a></p>
+      <p><a href={CONTACT.pgp} rel="noopener noreferrer">{copy.pgpKey}</a></p>
+      <p>{copy.pgpFingerprint} <code>{CONTACT.fingerprint}</code></p>
+      <a class="button" href="/.well-known/security.txt">security.txt</a>
+    </div>
+  </section>
+</Base>

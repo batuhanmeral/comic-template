@@ -1,0 +1,53 @@
+---
+title: "Şablonu kendine göre özelleştir"
+issue: 3
+date: 2026-11-29
+category: notlar
+level: baslangic
+prerequisites: ["Temel Markdown bilgisi"]
+summary: "Kategori adlarını, renk paletini ve maskotu değiştirerek şablonu kendi bloguna uyarla."
+tags: [ozellestirme, kategoriler, renk]
+series: { name: "İlk sayılar", order: 3 }
+strip:
+  - caption: "1. Yazıların hangi konulara ayrılacağını belirle."
+    code: "key: 'notlar'"
+    effect: "SEÇ!"
+  - caption: "2. Maskot görselini ve alternatif metnini birlikte güncelle."
+    dialogue: "Yeni görseli sarı çerçevede kontrol edelim!"
+  - caption: "3. Bir renk seç, sonra sonucu derle ve incele."
+    code: "--orange: #F26B2A;"
+    effect: "HAZIR!"
+draft: false
+---
+
+<Kisacasi>Konuları ve maskot ayarlarını <code>src/config/site.ts</code> dosyasında, renkleri <code>src/styles/tokens.css</code> dosyasında değiştir.</Kisacasi>
+
+## Konuları düzenle
+
+Her kategorinin bir anahtarı, her dil için görünen adı ve URL slug’ı var. Yazının ön bilgisine `category: notlar` gibi bir anahtar yazılır. Slug ise adresi oluşturur. Örneğin `notes`, `/category/notes/` adresini üretir. Bir anahtarı değiştirirsen o anahtarı kullanan yazıları da güncelle.
+
+## Renkleri ve maskotu değiştir
+
+Ana palet CSS değişkenlerinden gelir. Örneğin butonlarda ve vurgularda kullanılan turuncuyu şöyle tanımlayabilirsin:
+
+<KodPaneli baslik="tokens.css" renk="nane">
+
+```css
+:root {
+  --orange: #F26B2A;
+}
+```
+
+</KodPaneli>
+
+Yeni maskot PNG’sini `src/assets/mascot/` klasörüne koy. Dosya adını ve görseli tarif eden alternatif metni yapılandırmada güncelle. Ayrı tepki görseli koymazsan ana PNG gösterilir.
+
+<MaskotTepki tur="mutlu" yazi="Bu tepki, ayrı bir dosya olmadan ana maskot görselini kullanıyor." />
+
+<KontrolListesi>
+
+- Kategori bağlantısı ve arşiv süzgeci doğru yazıları gösteriyor mu?
+- Yeni palet metinleri ve odak halkasını okunaklı bırakıyor mu?
+- Maskot küçük ve geniş ekranlarda çerçeveye sığıyor mu?
+
+</KontrolListesi>

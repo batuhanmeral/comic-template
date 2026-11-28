@@ -1,0 +1,23 @@
+---
+import { COPY } from '../config/site';
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import ComicStrip from '../components/ComicStrip.astro';
+import IssueCard from '../components/IssueCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getPosts, postSlug } from '../lib/posts';
+import { postPath } from '../lib/post-ids';
+import { categories,categoryFor } from '../lib/categories';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { localeAlternates } from '../i18n/links';
+import { t } from '../i18n/ui';
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale).home;
+const persona=COPY[locale];
+const posts=await getPosts(locale);const latest=posts[0];
+const latestHref=latest&&postPath(locale,postSlug(latest));
+const archive=localizePath(locale,'/archive/');
+---
+<Base alternates={localeAlternates('/')}><section class="wrap hero"><div><h1>{persona.hero.headline}</h1><p>{persona.hero.intro}</p><div class="actions">{latest&&<a class="button primary" href={latestHref}>{copy.readLatest}</a>}<a class="button" href={archive}>{copy.browseArchive}</a></div></div><figure class="mascot-figure"><div class="mascot-frame"><Mascot eager/></div><figcaption>{persona.hero.caption}</figcaption></figure></section>
+{latest&&<section class="weekly"><div class="wrap section"><p class="eyebrow">{copy.weekly} · #{latest.data.issue} · {categoryFor(latest.data.category).name[locale]}</p><h2>{latest.data.title}</h2><ComicStrip post={latest.data}/><a class="button" href={latestHref}>{copy.readFull}</a></div></section>}
+<section class="wrap section" aria-labelledby="latest-title"><h2 id="latest-title">{copy.latest}</h2><div class="filters" role="group" aria-label={copy.filterLabel} data-home-filters><button class="button" data-value="" aria-pressed="true">{copy.all}</button>{categories.map(c=><button class="button" data-value={c.key} aria-pressed="false">{c.name[locale]}</button>)}</div>{posts.length ? <div class="cards">{posts.map(post=><IssueCard post={post}/>)}</div> : <p>{copy.empty}</p>}<div class="center-action"><a class="button" href={archive}>{copy.fullArchive}</a></div></section><Newsletter/></Base>

@@ -1,0 +1,53 @@
+---
+title: "Make the template your own"
+issue: 3
+date: 2026-11-29
+category: notlar
+level: baslangic
+prerequisites: ["Basic Markdown"]
+summary: "Adapt the template to your blog by changing category names, the colour palette and the mascot."
+tags: [customization, categories, colour]
+series: { name: "First issues", order: 3 }
+strip:
+  - caption: "1. Decide which topics your posts will cover."
+    code: "key: 'notlar'"
+    effect: "PICK!"
+  - caption: "2. Update the mascot image and its alt text together."
+    dialogue: "Let us check the new image in the yellow frame!"
+  - caption: "3. Pick a colour, then build and review the result."
+    code: "--orange: #F26B2A;"
+    effect: "READY!"
+draft: false
+---
+
+<Kisacasi>Change topics and mascot settings in <code>src/config/site.ts</code> and colours in <code>src/styles/tokens.css</code>.</Kisacasi>
+
+## Edit the topics
+
+Each category has a key, a display name per language and a URL slug. A post's frontmatter uses the key, such as `category: notlar`. The slug builds the address. For example, `notes` produces `/en/category/notes/`. If you change a key, update the posts that use it.
+
+## Change the colours and the mascot
+
+The main palette comes from CSS variables. For example, you can define the orange used on buttons and highlights like this:
+
+<KodPaneli baslik="tokens.css" renk="nane">
+
+```css
+:root {
+  --orange: #F26B2A;
+}
+```
+
+</KodPaneli>
+
+Put the new mascot PNG in `src/assets/mascot/`. Update the file name and the alt text that describes the image in the configuration. If you do not add a separate reaction image, the main PNG is shown.
+
+<MaskotTepki tur="mutlu" yazi="This reaction uses the main mascot image without a separate file." />
+
+<KontrolListesi>
+
+- Do the category link and the archive filter show the right posts?
+- Does the new palette keep text and the focus ring readable?
+- Does the mascot fit the frame on small and wide screens?
+
+</KontrolListesi>

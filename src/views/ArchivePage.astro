@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Archive from '../components/Archive.astro';
+import { pageLocale } from '../i18n/locales';
+import { localeAlternates } from '../i18n/links';
+import { t } from '../i18n/ui';
+const copy=t(pageLocale(Astro.currentLocale)).archive;
+---
+<Base title={copy.title} description={copy.description} alternates={localeAlternates('/archive/')}><div class="wrap"><header class="page-heading"><p class="eyebrow">{copy.eyebrow}</p><h1>{copy.title}</h1><p>{copy.intro}</p></header><Archive/></div></Base>

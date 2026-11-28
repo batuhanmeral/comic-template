@@ -1,0 +1,68 @@
+---
+title: "How does this template work?"
+issue: 2
+date: 2026-11-26
+category: rehber
+level: orta
+prerequisites: ["Basic Markdown"]
+summary: "Follow how an MDX file becomes a published post after the build."
+tags: [astro, build]
+series: { name: "First issues", order: 2 }
+strip:
+  - caption: "1. Set the post title and issue number."
+    code: |-
+      title: "My first post"
+      issue: 3
+    effect: "GO!"
+  - caption: "2. Write the content in an MDX file."
+    dialogue: "Headings and examples are ready!"
+  - caption: "3. The build produces the files the browser opens."
+    code: "npm run build"
+    effect: "DONE!"
+draft: false
+---
+
+<Kisacasi>Astro turns MDX posts into HTML pages during the build. To publish, host the build output.</Kisacasi>
+
+## From file to page
+
+The frontmatter at the top of the file sets the issue number, the category and the date. The Markdown text below it becomes headings and paragraphs. MDX also lets you use components like the ones below alongside that text.
+
+<MaskotTepki tur="dusunceli" yazi="I saved the file. Now I can check the build output." />
+
+```mermaid
+flowchart TD
+  accTitle: From an MDX file to the site
+  accDescr: Astro turns MDX content into static pages. Pagefind builds a search index from these pages.
+  A[MDX content] --> B[Astro build]
+  B --> C[Static pages]
+  C --> D[Pagefind index]
+```
+
+## Run the build
+
+<KodPaneli baslik="terminal" renk="nane">
+
+```bash title="terminal"
+npm run build
+```
+
+</KodPaneli>
+
+Start the preview to inspect the output locally:
+
+```bash title="preview.sh"
+npm run preview
+```
+
+Open the archive link and search for the title of the new post.
+
+<KontrolListesi>
+
+- Are the title and issue number correct?
+- Does the post appear in the expected category?
+- Does search find the new page?
+
+</KontrolListesi>
+
+<Patlama metin="DONE!" renk="sarı" />

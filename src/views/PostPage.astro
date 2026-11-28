@@ -1,0 +1,34 @@
+---
+import SidebarTags from '../components/SidebarTags.astro';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, postSlug, translationsOf, type Post } from '../lib/posts';
+import { postPath } from '../lib/post-ids';
+import { categoryFor } from '../lib/categories';
+import { readingTime,formatDate } from '../lib/text';
+import { SITE_URL,SITE_NAME,MASCOT,COPY } from '../config/site';
+import { LOCALE_INFO, localizePath, pageLocale } from '../i18n/locales';
+import { fill, t } from '../i18n/ui';
+import Mascot from '../components/Mascot.astro';
+import IssueCard from '../components/IssueCard.astro';
+import * as components from '../components/mdx';
+interface Props { post: Post }
+const {post}=Astro.props;
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale);
+const persona=COPY[locale];
+const slug=postSlug(post);
+const self=postPath(locale,slug);
+const href=(target:string)=>localizePath(locale,target);
+const {Content,headings}=await render(post);
+const category=categoryFor(post.data.category);
+const posts=await getPosts(locale);
+const related=posts.filter(p=>p.id!==post.id).slice(0,3);
+const series=post.data.series?posts.filter(p=>p.data.series?.name===post.data.series?.name).sort((a,b)=>a.data.series!.order-b.data.series!.order):[];
+const image=href(`/og/${slug}.png`);
+const jsonLd={'@context':'https://schema.org','@type':'BlogPosting',headline:post.data.title,description:post.data.summary,datePublished:post.data.date.toISOString(),author:{'@type':'Person',name:MASCOT.name[locale],url:new URL(href('/about/'),SITE_URL).href},publisher:{'@type':'Organization',name:SITE_NAME[locale]},mainEntityOfPage:new URL(self,SITE_URL).href,image:new URL(image,SITE_URL).href,inLanguage:LOCALE_INFO[locale].tag};
+---
+<Base title={post.data.title} description={post.data.summary} image={image} article alternates={await translationsOf(post)}><script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g,'\\u003c')}/><progress class="reading-progress" max="100" value="0" aria-label={copy.post.progress} data-reading-progress></progress>
+<div class="wrap"><header class="article-heading"><div><a class={`tag category-${category.urlSlug}`} href={href(`/category/${category.urlSlug}/`)}>{category.name[locale]}</a><p class="eyebrow">{fill(copy.post.issue,{n:post.data.issue})}</p><h1 data-pagefind-meta="title">{post.data.title}</h1><p class="muted">{post.data.summary}</p></div><aside class="paper issue-details"><h2>{copy.post.details}</h2><dl><dt>{copy.post.author}</dt><dd>{MASCOT.name[locale]}</dd><dt>{copy.post.date}</dt><dd><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date,locale)}</time></dd><dt>{copy.post.reading}</dt><dd>{fill(copy.post.minutes,{n:readingTime(post.body??'')})}</dd><dt>{copy.post.level}</dt><dd>{copy.levels[post.data.level]}</dd><dt>{copy.post.prerequisites}</dt><dd>{post.data.prerequisites.join(', ')||copy.post.noPrerequisites}</dd></dl></aside></header>
+<div class="article-layout"><article class="prose" data-article-body data-pagefind-body><h2 class="sr-only">{post.data.title}</h2><Content components={components}/></article><aside class="article-sidebar"><nav class="paper" aria-label={copy.post.contents}><h2>{copy.post.contents}</h2><ol>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav><SidebarTags tags={post.data.tags} filterPath={href('/archive/')}/><section class="paper"><h2>{copy.post.series}</h2>{post.data.series?<><p>{fill(copy.post.seriesOrder,{name:post.data.series.name,n:post.data.series.order})}</p>{series.map(p=><a href={postPath(locale,postSlug(p))}>#{p.data.issue} {p.data.title}</a>)}</>:<p>{copy.post.standalone}</p>}</section><a class="button" href={href('/rss.xml')}>{copy.archive.followRss}</a><div class="actions"><button class="button" data-copy data-done={copy.post.copied} data-fallback={copy.post.copyFallback}>{copy.post.copy}</button><button class="button" aria-pressed="false" data-save data-label={copy.post.save} data-saved={copy.post.saved} data-fallback={copy.post.saveFallback}>{copy.post.save}</button></div></aside></div>
+<section class="paper author-box"><Mascot width={110}/><div><h2>{persona.author.heading}</h2><p>{persona.author.intro}</p><a class="button" href={href('/about/')}>{persona.aboutLabel}</a></div></section><section class="section"><h2>{copy.post.next}</h2><div class="cards">{related.map(p=><IssueCard post={p}/>)}</div></section></div></Base>
