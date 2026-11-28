@@ -1,0 +1,37 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME,SITE_URL,SITE_DESCRIPTION } from '../config/site';
+import { LOCALE_INFO, LOCALES, localizePath, pageLocale } from '../i18n/locales';
+import { hreflangLinks, type Alternates } from '../i18n/links';
+import { fill, t } from '../i18n/ui';
+import '@fontsource/rubik/latin-900.css';
+import '@fontsource/rubik/latin-ext-900.css';
+import '@fontsource/lexend/latin-400.css';
+import '@fontsource/lexend/latin-ext-400.css';
+import '@fontsource/lexend/latin-500.css';
+import '@fontsource/lexend/latin-ext-500.css';
+import '@fontsource/lexend/latin-700.css';
+import '@fontsource/lexend/latin-ext-700.css';
+import '@fontsource/lexend/latin-600.css';
+import '@fontsource/lexend/latin-ext-600.css';
+import '@fontsource/lexend/latin-800.css';
+import '@fontsource/lexend/latin-ext-800.css';
+import '@fontsource/alfa-slab-one/latin-400.css';
+import '@fontsource/alfa-slab-one/latin-ext-400.css';
+import '@fontsource/bangers/latin-400.css';
+import '@fontsource/bangers/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '../styles/global.css';
+interface Props { title?:string; description?:string; image?:string; article?:boolean; noindex?:boolean; alternates?:Alternates }
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale);
+const {title,description=SITE_DESCRIPTION[locale],image=localizePath(locale,'/og/site.png'),article=false,noindex=false,alternates={[locale]:Astro.url.pathname}}=Astro.props;
+const siteName=SITE_NAME[locale];
+const pageTitle=title?`${title} | ${siteName}`:siteName;
+const canonical=new URL(Astro.url.pathname,SITE_URL).href;
+const hreflang=noindex?[]:hreflangLinks(alternates,SITE_URL);
+const otherOgLocales=LOCALES.filter(other=>other!==locale&&alternates[other]).map(other=>LOCALE_INFO[other].og);
+---
+<!doctype html><html lang={locale}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#0D2B7A"/><title>{pageTitle}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>{hreflang.map(link=><link rel="alternate" hreflang={link.hreflang} href={link.href}/>)}<link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="stylesheet" href="/categories.css"/><link rel="alternate" type="application/rss+xml" title={fill(copy.meta.rssTitle,{site:siteName})} href={localizePath(locale,'/rss.xml')}/><meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/><meta property="og:type" content={article?'article':'website'}/><meta property="og:url" content={canonical}/><meta property="og:locale" content={LOCALE_INFO[locale].og}/>{otherOgLocales.map(og=><meta property="og:locale:alternate" content={og}/>)}<meta property="og:site_name" content={siteName}/><meta property="og:image" content={new URL(image,SITE_URL).href}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title??siteName}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={pageTitle}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={new URL(image,SITE_URL).href}/>{noindex&&<meta name="robots" content="noindex"/>}<slot name="head"/></head><body><a class="skip button" href="#main">{copy.meta.skip}</a><Navbar alternates={alternates}/><main id="main"><slot/></main><Footer/><script src="../lib/client.ts"></script></body></html>

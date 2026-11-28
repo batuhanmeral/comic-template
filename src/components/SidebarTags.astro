@@ -1,0 +1,19 @@
+---
+import { pageLocale } from '../i18n/locales';
+import { t } from '../i18n/ui';
+interface Props {
+  tags: string[];
+  filterPath?: string;
+}
+
+const { tags, filterPath = '' } = Astro.props;
+const copy = t(pageLocale(Astro.currentLocale)).tags;
+---
+<section class="paper">
+  <h2>{copy.title}</h2>
+  <ul class="sidebar-tags" role="list">
+    {tags.map(tag => (
+      <li><a href={`${filterPath}?tag=${encodeURIComponent(tag)}`}>#{tag}</a></li>
+    ))}
+  </ul>
+</section>

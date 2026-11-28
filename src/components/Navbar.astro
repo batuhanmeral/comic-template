@@ -1,0 +1,28 @@
+---
+import { COPY } from '../config/site';
+import Logo from './Logo.astro';
+import { categories } from '../lib/categories';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { switcherTarget, type Alternates } from '../i18n/links';
+import { t } from '../i18n/ui';
+interface Props { alternates: Alternates }
+const locale = pageLocale(Astro.currentLocale);
+const copy = t(locale).nav;
+const path = decodeURI(Astro.url.pathname);
+const href = (target: string) => localizePath(locale, target);
+const target = switcherTarget(locale, Astro.props.alternates);
+const targetCopy = t(target.locale).nav;
+---
+<header class="navbar"><nav class="wrap nav-inner" aria-label={copy.label}>
+<Logo />
+<button class="button mobile-menu" aria-expanded="false" aria-controls="main-navigation" data-mobile-menu>{copy.menu}</button>
+<div class="nav-links" id="main-navigation">
+<details class="dropdown" data-dropdown><summary class="button" aria-current={path.startsWith(href('/category/'))?'page':undefined}>{copy.blogs} <span aria-hidden="true">▾</span></summary><div class="dropdown-panel">
+{categories.map(c=><a href={href(`/category/${c.urlSlug}/`)} aria-current={path===href(`/category/${c.urlSlug}/`)?'page':undefined}><span class={`dot category-${c.urlSlug}`} aria-hidden="true"></span>{c.name[locale]}</a>)}
+<a href={href('/archive/')}>{copy.allPosts}</a></div></details>
+<a class="button" href={href('/archive/')} aria-current={path===href('/archive/')?'page':undefined}>{copy.archive}</a>
+<a class="button" href={href('/about/')} aria-current={path===href('/about/')?'page':undefined}>{COPY[locale].aboutLabel}</a>
+<a class="button" href={`${href('/archive/')}#arama`} aria-label={copy.search}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a>
+<a class="button primary" href={`${href('/')}#bulten`}>{copy.newsletter}</a>
+<a class="button lang-switch" href={target.href} hreflang={target.locale} lang={target.locale} aria-label={target.translated ? targetCopy.switchTo : targetCopy.switchHome} data-lang-switch>{target.locale.toUpperCase()}</a>
+</div></nav></header>

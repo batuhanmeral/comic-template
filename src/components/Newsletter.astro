@@ -1,0 +1,8 @@
+---
+import { NEWSLETTER_ACTION,CONTACT } from '../config/site';
+import { pageLocale } from '../i18n/locales';
+import { t } from '../i18n/ui';
+import Patlama from './mdx/Patlama.astro';
+const copy=t(pageLocale(Astro.currentLocale)).newsletter;
+---
+<section class="wrap section" id="bulten" aria-labelledby="newsletter-title"><div class="paper newsletter"><Patlama metin={copy.burst} /><div><h2 id="newsletter-title">{copy.title}</h2><p>{copy.intro}</p></div><form method="post" action={NEWSLETTER_ACTION}><label for="newsletter-email">{copy.emailLabel}</label><input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder={CONTACT.email} maxlength="254" required /><button class="button primary" type="submit">{copy.submit}</button></form></div></section>

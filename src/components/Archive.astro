@@ -1,0 +1,28 @@
+---
+import SidebarTags from './SidebarTags.astro';
+import { getPosts, postSlug } from '../lib/posts';
+import { postPath } from '../lib/post-ids';
+import { categories, categoryFor, levelKeys, type Category } from '../lib/categories';
+import { readingTime, formatDayMonth, formatMonth } from '../lib/text';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { fill, plural, t } from '../i18n/ui';
+interface Props {category?:Category}
+const {category}=Astro.props;
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale);
+const all=await getPosts(locale);
+const posts=category?all.filter(p=>p.data.category===category):all;
+const months=[...new Set(posts.map(p=>p.data.date.toISOString().slice(0,7)))];
+const tags=[...new Set(posts.flatMap(p=>p.data.tags))];
+const series=[...new Set(posts.flatMap(p=>p.data.series?[p.data.series.name]:[]))];
+---
+<div class="archive-layout" data-archive data-fixed-category={category ? categoryFor(category).urlSlug : ''} data-count-one={copy.archive.count.one} data-count-other={copy.archive.count.other} data-matches-one={copy.archive.matches.one} data-matches-other={copy.archive.matches.other} data-searching={copy.archive.searching} data-search-error={copy.archive.searchError}>
+<div>
+<section id="arama" aria-labelledby="search-label"><label id="search-label" for="site-search">{copy.archive.searchLabel}</label><input id="site-search" type="search" placeholder={copy.archive.searchPlaceholder} autocomplete="off" maxlength="200" data-search/><p class="muted" data-search-status role="status"></p><div class="search-results" data-search-results></div></section>
+{!category&&<div><h2 class="sr-only">{copy.archive.topic}</h2><div class="filters" role="group" aria-label={copy.archive.topic} data-filter-group="category"><button class="button" type="button" data-value="" aria-pressed="true">{copy.home.all}</button>{categories.map(c=><button class="button" type="button" data-value={c.urlSlug} aria-pressed="false">{c.name[locale]}</button>)}</div></div>}
+<div><h2 class="sr-only">{copy.archive.level}</h2><div class="filters" role="group" aria-label={copy.archive.level} data-filter-group="level"><button class="button" type="button" data-value="" aria-pressed="true">{copy.archive.allLevels}</button>{levelKeys.map(slug=><button class="button" type="button" data-value={slug} aria-pressed="false">{copy.levels[slug]}</button>)}</div></div>
+<p data-result-count role="status">{plural(locale,copy.archive.count,posts.length)}</p>
+<div data-archive-list>{months.map(month=><section class="archive-month" data-month><h2>{formatMonth(new Date(`${month}-01T00:00:00Z`),locale)}</h2>{posts.filter(p=>p.data.date.toISOString().startsWith(month)).map(p=>{const c=categoryFor(p.data.category);const slug=postSlug(p);return <a class={`archive-row category-${c.urlSlug}`} href={postPath(locale,slug)} data-row data-id={slug} data-category={c.urlSlug} data-level={p.data.level} data-tags={p.data.tags.join('|')} data-series={p.data.series?.name??''}><span class="archive-number">#{p.data.issue}<time class="archive-day" datetime={p.data.date.toISOString()}>{formatDayMonth(p.data.date,locale)}</time></span><div><h3>{p.data.title}</h3><div class="archive-meta">{c.name[locale]} · {copy.levels[p.data.level]} · {fill(copy.card.readingTime,{n:readingTime(p.body??'')})}</div></div></a>})}</section>)}</div>
+<div class="paper" data-empty hidden><h2>{copy.archive.emptyTitle}</h2><p>{copy.archive.emptyText}</p><button class="button" type="button" data-reset>{copy.archive.reset}</button></div>
+</div><aside class="archive-sidebar"><section class="paper"><h2>{copy.archive.series}</h2>{series.map(name=><a href={`?series=${encodeURIComponent(name)}`}>{name}</a>)}</section><SidebarTags tags={tags}/><a class="button" href={localizePath(locale,'/rss.xml')}>{copy.archive.followRss}</a></aside>
+</div>

@@ -1,0 +1,28 @@
+---
+import Mascot from './Mascot.astro';
+import { comicPanels } from '../lib/comic';
+import type { CollectionEntry } from 'astro:content';
+import { pageLocale } from '../i18n/locales';
+import { fill, t } from '../i18n/ui';
+
+interface Props {
+  post: CollectionEntry<'posts'>['data'];
+}
+const { post } = Astro.props;
+const locale = pageLocale(Astro.currentLocale);
+---
+<div class="comic-strip" aria-label={fill(t(locale).comic.strip, { n: post.issue, title: post.title })}>
+  {comicPanels(post, locale).map((panel, index) => (
+    <article class="comic-panel">
+      <div class="narrator">{panel.caption}</div>
+      {panel.code && <div class="comic-center"><code>{panel.code}</code></div>}
+      {index === 1 && (
+        <div class="comic-mascot">
+          <Mascot width={300} />
+          {panel.dialogue && <div class="bubble">{panel.dialogue}</div>}
+        </div>
+      )}
+      {panel.effect && <span class="effect" aria-hidden="true">{panel.effect}</span>}
+    </article>
+  ))}
+</div>

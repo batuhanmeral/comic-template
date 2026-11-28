@@ -1,0 +1,6 @@
+---
+import Mascot from '../Mascot.astro';
+interface Props {tur:'saskin'|'dusunceli'|'alarm'|'mutlu'|'uykulu'|'zafer';yazi:string}
+const {tur,yazi}=Astro.props;
+---
+<aside class="reaction"><Mascot reaction={tur} width={140}/><div class="bubble">{yazi}</div></aside>

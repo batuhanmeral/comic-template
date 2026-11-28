@@ -1,0 +1,5 @@
+---
+interface Props {baslik:string;renk?:'nane'|'turuncu'}
+const {baslik,renk='nane'}=Astro.props;
+---
+<div class:list={['code-panel',{orange:renk==='turuncu'}]}><header>{baslik}</header><slot /></div>

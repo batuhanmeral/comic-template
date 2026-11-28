@@ -1,0 +1,6 @@
+---
+import { pageLocale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+const copy = t(pageLocale(Astro.currentLocale)).mdx;
+---
+<section class="checklist" aria-label={copy.checklist}><slot /></section>

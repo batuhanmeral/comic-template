@@ -1,0 +1,4 @@
+---
+interface Props {metin:string;renk?:'sarı'|'kırmızı'}
+---
+<span class:list={['burst',{red:Astro.props.renk==='kırmızı'}]} aria-hidden="true">{Astro.props.metin}</span>

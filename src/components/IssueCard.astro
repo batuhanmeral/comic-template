@@ -1,0 +1,14 @@
+---
+import { categoryFor } from '../lib/categories';
+import { readingTime } from '../lib/text';
+import { postSlug, type Post } from '../lib/posts';
+import { postPath } from '../lib/post-ids';
+import { pageLocale } from '../i18n/locales';
+import { fill, t } from '../i18n/ui';
+interface Props { post:Post }
+const {post}=Astro.props;
+const locale=pageLocale(Astro.currentLocale);
+const copy=t(locale);
+const c=categoryFor(post.data.category);
+---
+<a class={`issue-card category-${c.urlSlug}`} href={postPath(locale,postSlug(post))} data-card data-category={c.key}><div class="card-band"><span>{c.name[locale]}</span><span class="issue-number">{fill(copy.card.issue,{n:post.data.issue})}</span></div><div class="card-body"><h3>{post.data.title}</h3><p>{post.data.summary}</p><div class="card-meta"><span>{copy.levels[post.data.level]}</span><span>{fill(copy.card.readingTime,{n:readingTime(post.body??'')})}</span></div></div></a>

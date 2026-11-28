@@ -1,0 +1,11 @@
+---
+import Logo from './Logo.astro';
+import { categories } from '../lib/categories';
+import { CONTACT, SITE_NAME, SITE_DESCRIPTION, COPY } from '../config/site';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { t } from '../i18n/ui';
+const locale = pageLocale(Astro.currentLocale);
+const copy = t(locale).footer;
+const href = (target: string) => localizePath(locale, target);
+---
+<footer class="footer"><div class="wrap footer-grid"><div><Logo /><p class="muted">{SITE_DESCRIPTION[locale]}</p></div><nav aria-label={copy.categories}><h3>{copy.categories}</h3>{categories.map(c=><a href={href(`/category/${c.urlSlug}/`)}>{c.name[locale]}</a>)}</nav><nav aria-label={copy.siteLinks}><h3>{copy.site}</h3><a href={href('/archive/')}>{t(locale).nav.archive}</a><a href={href('/about/')}>{COPY[locale].aboutLabel}</a><a href={href('/rss.xml')}>{copy.rss}</a><a href={CONTACT.github} rel="noopener noreferrer">GitHub</a></nav></div><div class="wrap footer-bottom"><span>© {new Date().getUTCFullYear()} {SITE_NAME[locale]}. {copy.license} <a href="https://opensource.org/license/mit" rel="noopener noreferrer">MIT</a>.</span><a href={`${href('/about/')}#bildirim`}>{COPY[locale].footerNotice}</a></div></footer>

@@ -1,0 +1,7 @@
+---
+import { SITE_NAME } from '../config/site';
+import { localizePath, pageLocale } from '../i18n/locales';
+import { fill, t } from '../i18n/ui';
+const locale = pageLocale(Astro.currentLocale);
+---
+<a class="logo" href={localizePath(locale, '/')} aria-label={fill(t(locale).nav.home, { site: SITE_NAME[locale] })}>{SITE_NAME[locale]}</a>
