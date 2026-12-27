@@ -1,57 +1,67 @@
-# comic-template
+# Comic Template
 
-Comic Template is a static Astro starter for blogs that read like comic books, with Turkish and English interfaces and full-text search built in. Configure one file, write MDX, and deploy plain HTML to any static host.
+A static Astro starter for blogs that read like comic books, with Turkish and English interfaces and full-text search. Edit one configuration file, write posts in MDX and deploy plain HTML to any static host.
 
-## Screenshots
+![English home page with the featured strip, three issues, newsletter and footer](assets/readme/home.webp)
 
-### Desktop home
+## Features
 
-![Full desktop English home page with the featured strip, three issues, newsletter, and footer](assets/readme/home.webp)
+- Comic strips, speech bubbles and a mascot with optional reactions.
+- Turkish and English pages, each with its own feed, search index and social images.
+- Categories, tags, series, an archive and drafts.
+- Code blocks and Mermaid diagrams.
+- Security headers and `security.txt` written at build time.
 
-### Desktop post
-
-![Full desktop view of the English issue 3, including the issue details, mascot reaction, and author box](assets/readme/post-reaction.webp)
+![English post with the issue details, mascot reaction and author box](assets/readme/post-reaction.webp)
 
 ## Tech stack
 
-Astro, TypeScript, MDX, Pagefind, Expressive Code, Mermaid, Satori + resvg, Fontsource, Vitest, Playwright, ESLint, Cloudflare Pages.
+| Category      | Technology                                                                              |
+| ------------- | --------------------------------------------------------------------------------------- |
+| Framework     | [Astro 7](https://astro.build)                                                          |
+| Language      | [TypeScript](https://www.typescriptlang.org) and [MDX](https://mdxjs.com)               |
+| Search        | [Pagefind](https://pagefind.app)                                                        |
+| Code blocks   | [Expressive Code](https://expressive-code.com)                                          |
+| Diagrams      | [Mermaid](https://mermaid.js.org)                                                       |
+| Social images | [Satori](https://github.com/vercel/satori) and [resvg](https://github.com/thx/resvg-js) |
+| Fonts         | [Fontsource](https://fontsource.org)                                                    |
+| Tests         | [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev)                   |
 
-## Quick start
+## Getting started
 
-Use this repository as a GitHub template or clone it. Use the Node version in `.node-version`.
+Use this repository as a GitHub template or clone it. The Node.js version is in `.node-version`.
 
 ```sh
 npm ci
-npx playwright install --with-deps chromium
-npm run dev
-npm run check
-npm run build
+npx --no-install playwright install --with-deps chromium  # once, the build draws Mermaid with it
+npm run dev      # http://localhost:4321
+npm run check    # type check, lint and unit tests
+npm run build    # static site in dist/
+npm run preview  # serve dist/ locally
 ```
 
 ## Customize
 
-- Set the blog name, URL, persona copy per language, mascot alt text, and contact details in `src/config/site.ts`.
-- Edit `CATEGORIES` there and use the matching category keys in your posts.
-- Put the transparent main PNG and any optional reaction PNGs in `src/assets/mascot/`. Missing reactions use the main image.
-- Adjust colours in `src/styles/tokens.css`. Keep Mermaid's `--paper` and `--ink` colours in six-digit hex.
-- Replace the demo MDX posts in `src/content/posts/`. Use them as examples for frontmatter, drafts, and components.
-- Move `SECURITY_EXPIRES` forward at least once a year. The build fails when it has passed.
+- `src/config/site.ts`: blog name, URL, texts, contact details, newsletter address and categories. Replace every `example.com` and `PLACEHOLDER` value.
+- `src/assets/mascot/`: the main PNG and optional reaction PNGs. Missing reactions use the main image.
+- `src/styles/tokens.css`: colours. Keep `--paper` and `--ink` in six-digit hex.
+- `src/i18n/ui.ts`: interface labels. Both languages need the same keys.
+- `SECURITY_EXPIRES` in `src/config/site.ts`: move it forward at least once a year. The build fails when it has passed.
 
-## Languages
+## Write posts
 
-Turkish is the default and has unprefixed URLs (`/archive/`). English lives under `/en/` (`/en/archive/`). Each language gets its own feed (`/rss.xml`, `/en/rss.xml`), search index, and social images.
+Posts are `src/content/posts/tr/<slug>.mdx` and `src/content/posts/en/<slug>.mdx`. The demo posts show the frontmatter, drafts and components.
 
-- Interface labels are in `src/i18n/ui.ts`. Every language must define the same keys; `npm run check` fails otherwise.
-- Persona texts and category names are per language in `src/config/site.ts`.
-- Write a post in `src/content/posts/tr/<slug>.mdx` or `src/content/posts/en/<slug>.mdx`. To translate a post, add a file with the same name in the other folder. The language switcher and hreflang links then point to it. Without a translation, the switcher goes to the other language's home page.
-- Keep the category and level keys (`rehber`, `baslangic`, ...) in English posts too; the pages show translated names.
+Turkish is the default language and has no prefix (`/archive/`), English lives under `/en/`. To translate a post, add a file with the same name in the other folder. Category and level keys (`rehber`, `baslangic`) stay the same in both languages.
 
-## Cloudflare Pages
+## Deploy to Cloudflare Pages
 
-- Connect your repository and use the Node version from `.node-version`.
-- Build with `npx playwright install chromium && npm run build`. Mermaid needs Chromium and its Linux libraries.
-- Set the output directory to `dist`. The build writes security headers to `dist/_headers`.
+1. Connect your repository and use the Node.js version from `.node-version`.
+2. Set the build command to `npx --no-install playwright install chromium && npm run build`.
+3. Set the output directory to `dist`.
+
+On another host, set the headers from `dist/_headers` yourself.
 
 ## License
 
-[MIT](LICENSE) covers the code, demo content, and mascot artwork.
+[MIT](LICENSE) covers the code, demo content and mascot artwork.
